@@ -1,0 +1,2636 @@
+:root {
+    font-family: 'Outfit', 'DM Sans', sans-serif;
+    color: #51445b;
+    background: #fffafc;
+    font-synthesis: none;
+    --ink: #51445b;
+    --muted: #8d7c91;
+    --lav: #b79acb;
+    --deep: #80618f;
+    --pink: #e9b7ce;
+    --gold: #c5a66d;
+    --cream: #fffaf7;
+    --line: #eadde9
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0
+}
+
+button,
+input,
+textarea {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+.site-shell {
+    overflow: hidden;
+    background: #fffafc;
+    position: relative
+}
+
+.topbar {
+    height: 78px;
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6.5%;
+    color: #fff
+}
+
+.brand {
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 1px
+}
+
+.brand i,
+.footer-mark i {
+    font-style: italic;
+    color: #f1d7e8
+}
+
+.brand-dot {
+    color: #edc4d9
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px
+}
+
+.nav-links button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase
+}
+
+.nav-links button:hover {
+    color: #f2cddd
+}
+
+.nav-links .nav-cta {
+    border: 1px solid #ffffff8a;
+    border-radius: 30px;
+    padding: 12px 19px
+}
+
+.nav-cta span {
+    margin-left: 9px
+}
+
+.menu-toggle {
+    display: none
+}
+
+.hero {
+    min-height: 100svh;
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: #b99abf
+}
+
+.hero-image,
+.hero-wash {
+    position: absolute;
+    inset: 0
+}
+
+.hero-image {
+    background-image: url('/images/ghibli-couple1.png');
+    background-size: cover;
+    background-position: center 3%;
+    transform: scale(1.015);
+    animation: heroReveal 1.8s ease both
+}
+
+.hero-wash {
+    background: linear-gradient(90deg, rgba(39, 28, 47, .55), rgba(48, 34, 56, .2) 56%, rgba(40, 29, 48, .18)), linear-gradient(0deg, rgba(38, 26, 46, .34), transparent 35%, rgba(38, 26, 46, .16))
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 100px 20px 80px;
+    text-shadow: 0 2px 22px #59425b55;
+    animation: rise .9s .2s both
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--deep);
+    font-weight: 600
+}
+
+.hero-eyebrow {
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px
+}
+
+.hero-eyebrow span,
+.date-line {
+    width: 32px;
+    height: 1px;
+    background: #f5d9e6;
+    display: inline-block
+}
+
+.hero-kicker {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    letter-spacing: .08em;
+    margin: 26px 0 10px
+}
+
+.hero h1 {
+    font: 400 clamp(68px, 10vw, 142px)/.91 'Playfair Display', serif;
+    letter-spacing: -.055em;
+    margin: 0
+}
+
+.hero h1 em {
+    font-weight: 400;
+    color: #f2cddd
+}
+
+.hero-subtitle {
+    font: italic 17px 'Playfair Display', serif;
+    letter-spacing: .05em;
+    margin: 26px 0 30px
+}
+
+.hero-date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    font-size: 10px;
+    letter-spacing: .2em
+}
+
+.hero-date b {
+    color: #f4cadd
+}
+
+.round-link {
+    margin-top: 44px;
+    padding: 13px 21px;
+    border: 1px solid #ffffffa6;
+    border-radius: 30px;
+    color: #fff;
+    background: #ffffff10;
+    backdrop-filter: blur(8px);
+    font-size: 11px;
+    letter-spacing: .08em
+}
+
+.round-link span {
+    padding-left: 15px
+}
+
+.hero-side-note {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    writing-mode: vertical-rl;
+    letter-spacing: .25em;
+    font-size: 9px;
+    opacity: .8
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 6.5%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 9px;
+    letter-spacing: .2em
+}
+
+.scroll-line {
+    height: 1px;
+    width: 65px;
+    background: #ffffffa6
+}
+
+.hero-seal {
+    position: absolute;
+    right: 7%;
+    bottom: 8%;
+    width: 82px;
+    height: 82px;
+    border: 1px solid #fff9;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font: italic 25px 'Playfair Display', serif
+}
+
+.hero-seal span {
+    font-size: 12px;
+    margin: 0 2px;
+    color: #f2cddd
+}
+
+.petal-field {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    overflow: hidden
+}
+
+.petal-field span {
+    position: absolute;
+    color: #dba9c8;
+    opacity: .22;
+    animation: drift 14s linear infinite
+}
+
+.petal-field span:nth-child(1) {
+    left: 8%;
+    top: 23%;
+    font-size: 24px
+}
+
+.petal-field span:nth-child(2) {
+    left: 90%;
+    top: 48%;
+    font-size: 30px;
+    animation-delay: -5s
+}
+
+.petal-field span:nth-child(3) {
+    left: 75%;
+    top: 8%;
+    font-size: 18px;
+    animation-delay: -8s
+}
+
+.petal-field span:nth-child(4) {
+    left: 38%;
+    top: 75%;
+    font-size: 22px;
+    animation-delay: -3s
+}
+
+.petal-field span:nth-child(5) {
+    left: 15%;
+    top: 85%;
+    font-size: 27px;
+    animation-delay: -10s
+}
+
+.section-pad {
+    padding: 120px max(7%, calc((100% - 1160px)/2))
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9%;
+    align-items: center;
+    background: radial-gradient(ellipse at 22% 60%, #f7eaf3 0, transparent 48%), #fffafc
+}
+
+.section-kicker {
+    font-size: 10px;
+    letter-spacing: .2em;
+    color: #b99abf;
+    writing-mode: vertical-rl;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start
+}
+
+.intro-copy {
+    grid-column: 1;
+    grid-row: 1;
+    padding-left: 50px
+}
+
+.ornament {
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 26px
+}
+
+.intro h2,
+.center-heading h2,
+.celebration h2,
+.wishes-section h2,
+.finale h2 {
+    font: 400 clamp(39px, 5vw, 62px)/1.12 'Playfair Display', serif;
+    color: var(--ink);
+    letter-spacing: -.035em;
+    margin: 15px 0 22px
+}
+
+.intro h2 em,
+.center-heading h2 em,
+.celebration h2 em,
+.wishes-section h2 em,
+.finale h2 em {
+    color: #aa83b7;
+    font-weight: 400
+}
+
+.body-copy {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #8c7e90;
+    max-width: 430px
+}
+
+.signature {
+    margin-top: 32px;
+    font: italic 16px 'Playfair Display', serif;
+    color: #9b829e
+}
+
+.signature strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 400;
+    color: #745b80;
+    margin-top: 8px
+}
+
+.intro-photo-wrap {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    padding: 0 25px 30px 0
+}
+
+.intro-photo-wrap:before {
+    content: '';
+    position: absolute;
+    inset: 22px 0 0 24px;
+    border: 1px solid #d9c3d9
+}
+
+.intro-photo-wrap img {
+    width: 100%;
+    height: 510px;
+    object-fit: cover;
+    object-position: center 28%;
+    position: relative;
+    box-shadow: 0 25px 60px #80618f20
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 0;
+    right: 35px;
+    background: #fffaf7;
+    padding: 12px 18px;
+    font: italic 14px 'Playfair Display', serif;
+    color: #977d9d
+}
+
+.photo-flower {
+    position: absolute;
+    left: -18px;
+    top: 20px;
+    color: #c8a66f;
+    font-size: 36px
+}
+
+.families {
+    background: #f7eff7;
+    position: relative
+}
+
+.center-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 54px
+}
+
+.center-heading .body-copy {
+    margin: 0 auto
+}
+
+.family-grid {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 70px 1fr;
+    align-items: center
+}
+
+.family-card {
+    text-align: center;
+    background: #fffafc;
+    padding: 48px 25px 42px;
+    border: 1px solid #eadde9;
+    box-shadow: 0 20px 50px #6d50700c;
+    position: relative
+}
+
+.family-icon {
+    font-size: 27px;
+    color: #b99ac3;
+    margin-bottom: 16px
+}
+
+.family-card h3 {
+    font: 400 34px 'Playfair Display', serif;
+    color: var(--ink);
+    margin: 10px 0 18px
+}
+
+.thin-rule {
+    height: 1px;
+    width: 45px;
+    background: #c8a66f;
+    margin: 0 auto 20px
+}
+
+.family-label {
+    font-size: 11px;
+    color: #a393a6
+}
+
+.family-names {
+    font: 22px 'Playfair Display', serif;
+    color: #765d80;
+    margin: 7px 0
+}
+
+.family-names span {
+    color: #c5a66d;
+    font-style: italic
+}
+
+.family-note {
+    font-size: 34px;
+    color: #a393a6;
+    text-align: center;
+}
+
+.family-heart {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #f7e7f1;
+    color: #bb8eae;
+    font-size: 23px;
+    z-index: 1;
+    justify-self: center
+}
+
+.countdown-section {
+    min-height: 520px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: white;
+    background: #907a9c;
+    overflow: hidden
+}
+
+.countdown-backdrop {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #4f3c5bdb, #705873c9), url('/images/ghibli-couple1.png') center 48%/cover;
+    filter: saturate(.65)
+}
+
+.countdown-content {
+    position: relative;
+    padding: 90px 20px
+}
+
+.countdown-content .eyebrow {
+    color: #f2d9e8
+}
+
+.countdown-content h2 {
+    font: italic 42px 'Playfair Display', serif;
+    font-weight: 400;
+    margin: 12px 0 34px
+}
+
+.countdown-grid {
+    display: flex;
+    gap: 16px;
+    justify-content: center
+}
+
+.count-box {
+    width: 100px;
+    height: 105px;
+    border: 1px solid #ffffff73;
+    background: #ffffff0d;
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center
+}
+
+.count-box strong {
+    font: 400 39px 'Playfair Display', serif
+}
+
+.count-box span {
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    color: #f4dce9
+}
+
+.count-date {
+    margin: 29px 0 25px;
+    font-size: 11px;
+    letter-spacing: .19em
+}
+
+.count-date span {
+    color: #edc4d9;
+    padding: 0 10px
+}
+
+.outline-button {
+    border: 1px solid #fff9;
+    background: transparent;
+    color: inherit;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: .08em
+}
+
+.outline-button span {
+    margin-left: 15px
+}
+
+.countdown-flower {
+    position: absolute;
+    color: #f6dce9;
+    opacity: .3;
+    font-size: 110px
+}
+
+.flower-one {
+    left: 7%;
+    top: 13%
+}
+
+.flower-two {
+    right: 8%;
+    bottom: 5%;
+    font-size: 140px
+}
+
+.celebration {
+    background: #fffafc
+}
+
+.celebration-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+    align-items: center
+}
+
+.celebration-photo {
+    position: relative;
+    padding: 0 28px 28px 0
+}
+
+.celebration-photo:before {
+    content: '';
+    position: absolute;
+    inset: 28px 0 0 28px;
+    background: #f3e7f1
+}
+
+.celebration-photo img {
+    position: relative;
+    width: 100%;
+    height: 590px;
+    object-fit: cover;
+    object-position: center 22%
+}
+
+.photo-stamp {
+    position: absolute;
+    right: 0;
+    top: 35px;
+    background: #fffaf7;
+    color: #9e7da7;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font: italic 13px 'Playfair Display', serif;
+    line-height: 1.3;
+    transform: rotate(12deg)
+}
+
+.celebration-copy .body-copy {
+    margin-bottom: 30px
+}
+
+.event-detail {
+    display: flex;
+    gap: 18px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line)
+}
+
+.detail-icon {
+    color: #b99ac3;
+    font-size: 24px
+}
+
+.event-detail small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: .2em;
+    color: #a58da8;
+    margin-bottom: 7px
+}
+
+.event-detail strong {
+    font: 20px 'Playfair Display', serif;
+    color: #65536e;
+    font-weight: 400
+}
+
+.event-detail p {
+    font-size: 11px;
+    color: #9c8fa0;
+    margin: 6px 0 0
+}
+
+.text-link {
+    border: 0;
+    border-bottom: 1px solid #c9b1ca;
+    background: none;
+    color: #8a6b93;
+    padding: 12px 0;
+    font-size: 12px;
+    margin-top: 15px
+}
+
+.text-link span {
+    padding-left: 18px
+}
+
+.gallery-section {
+    background: #f8f1f7
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr 1fr;
+    grid-template-rows: 240px 240px;
+    gap: 15px;
+    max-width: 1050px;
+    margin: auto
+}
+
+.gallery-item {
+    padding: 0;
+    border: 0;
+    position: relative;
+    overflow: hidden;
+    background: #e9dce9
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+    display: block
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06)
+}
+
+.gallery-item span {
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+    color: white;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-shadow: 0 2px 10px #0008
+}
+
+.gallery-item span i {
+    font-style: normal;
+    margin-left: 10px
+}
+
+.gallery-item-1 {
+    grid-row: span 2
+}
+
+.gallery-item-2 {
+    grid-column: 2;
+    grid-row: 1
+}
+
+.gallery-item-3 {
+    grid-column: 3;
+    grid-row: 1/3
+}
+
+.gallery-item-4 {
+    grid-column: 2;
+    grid-row: 2
+}
+
+.gallery-item-5 {
+    display: none
+}
+
+.wishes-section {
+    background: radial-gradient(ellipse at 50% 0, #f3e5f1, transparent 70%), #fffafc;
+    text-align: center
+}
+
+.wishes-inner {
+    max-width: 620px;
+    margin: auto
+}
+
+.wishes-section h2 {
+    margin-bottom: 18px
+}
+
+.wishes-section .body-copy {
+    margin: 0 auto 35px
+}
+
+.wish-form {
+    display: grid;
+    gap: 13px;
+    text-align: left
+}
+
+.wish-form input,
+.wish-form textarea {
+    width: 100%;
+    border: 1px solid #e7d9e6;
+    background: #ffffffbd;
+    padding: 15px 17px;
+    outline: none;
+    color: var(--ink);
+    font-size: 13px;
+    resize: vertical
+}
+
+.wish-form input:focus,
+.wish-form textarea:focus {
+    border-color: #b99ac3
+}
+
+.wish-form input::placeholder,
+.wish-form textarea::placeholder {
+    color: #b2a3b3
+}
+
+.solid-button {
+    justify-self: center;
+    border: 0;
+    background: #92749c;
+    color: white;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-size: 11px;
+    letter-spacing: .1em;
+    margin-top: 8px
+}
+
+.solid-button span {
+    margin-left: 14px;
+    color: #f4d7e6
+}
+
+.wish-wall {
+    margin-top: 50px
+}
+
+.wish-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+}
+
+.wish-note {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ecdfeb;
+    text-align: left
+}
+
+.wish-note>span {
+    font: 34px 'Playfair Display', serif;
+    color: #c6a3c7
+}
+
+.wish-note p {
+    font: italic 15px 'Playfair Display', serif;
+    color: #7c687f;
+    line-height: 1.5
+}
+
+.wish-note strong {
+    font-size: 10px;
+    color: #a58da8;
+    letter-spacing: .08em
+}
+
+.finale {
+    min-height: 620px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: white;
+    background: #80698a;
+    overflow: hidden
+}
+
+.finale-art {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #43364fb8, #55445caa), url('/images/ghibli-couple1.png') center 47%/cover;
+    filter: saturate(.7)
+}
+
+.finale-content {
+    position: relative;
+    padding: 90px 20px
+}
+
+.finale .eyebrow {
+    color: #f4dce9
+}
+
+.finale h2 {
+    color: white;
+    font-size: clamp(45px, 6vw, 72px)
+}
+
+.finale h2 em {
+    color: #f0c9dc
+}
+
+.finale-monogram {
+    font: italic 34px 'Playfair Display', serif;
+    margin-top: 35px
+}
+
+.finale-monogram span {
+    font-size: 18px;
+    color: #f1c9dc;
+    padding: 0 8px
+}
+
+.finale-date {
+    font-size: 10px;
+    letter-spacing: .3em;
+    margin: 12px 0 30px
+}
+
+.outline-button.light {
+    border-color: #ffffffa3
+}
+
+footer {
+    height: 90px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #45384e;
+    color: #d9c7dc;
+    font-size: 9px;
+    letter-spacing: .18em
+}
+
+.footer-mark {
+    font: italic 22px 'Playfair Display', serif;
+    color: white
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #211927ed;
+    display: grid;
+    place-items: center;
+    padding: 5vw
+}
+
+.lightbox img {
+    max-width: min(90vw, 900px);
+    max-height: 88vh;
+    object-fit: contain;
+    box-shadow: 0 20px 70px #0006
+}
+
+.lightbox-close {
+    position: absolute;
+    right: 28px;
+    top: 20px;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 38px;
+    font-weight: 200
+}
+
+.photo-caption,
+.photo-stamp {
+    z-index: 2
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(22px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes heroReveal {
+    from {
+        transform: scale(1.08);
+        filter: blur(4px)
+    }
+
+    to {
+        transform: scale(1.015);
+        filter: blur(0)
+    }
+}
+
+@keyframes drift {
+    0% {
+        transform: translate3d(0, -20px, 0) rotate(0)
+    }
+
+    50% {
+        transform: translate3d(18px, 45px, 0) rotate(100deg)
+    }
+
+    100% {
+        transform: translate3d(-8px, 100px, 0) rotate(220deg);
+        opacity: 0
+    }
+}
+
+@media(max-width:800px) {
+    .topbar {
+        height: 68px;
+        padding: 0 6%
+    }
+
+    .menu-toggle {
+        display: block;
+        border: 1px solid #ffffff80;
+        background: #ffffff16;
+        color: white;
+        border-radius: 50%;
+        width: 39px;
+        height: 39px
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #796583f5;
+        padding: 22px 7%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px
+    }
+
+    .nav-links.open {
+        display: flex
+    }
+
+    .nav-links button {
+        text-align: left;
+        padding: 8px 0
+    }
+
+    .nav-links .nav-cta {
+        text-align: center
+    }
+
+    .hero {
+        min-height: 850px;
+        min-height: 100svh
+    }
+
+    .hero-image {
+        background-position: 54% center
+    }
+
+    .hero-wash {
+        background: linear-gradient(90deg, #35283c88, #49354b35), linear-gradient(0deg, #30243a66, transparent 55%)
+    }
+
+    .hero-content {
+        padding-top: 115px
+    }
+
+    .hero h1 {
+        font-size: clamp(66px, 17vw, 105px)
+    }
+
+    .hero-kicker {
+        font-size: 15px
+    }
+
+    .hero-date {
+        font-size: 9px;
+        gap: 7px;
+        letter-spacing: .12em
+    }
+
+    .hero-side-note {
+        right: 13px;
+        font-size: 7px
+    }
+
+    .hero-seal {
+        width: 62px;
+        height: 62px;
+        right: 6%;
+        bottom: 7%;
+        font-size: 19px
+    }
+
+    .section-pad {
+        padding: 82px 7%
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 38px
+    }
+
+    .section-kicker {
+        writing-mode: initial;
+        grid-column: 1;
+        grid-row: 1
+    }
+
+    .intro-copy {
+        grid-column: 1;
+        grid-row: 2;
+        padding-left: 0
+    }
+
+    .intro-photo-wrap {
+        grid-column: 1;
+        grid-row: 3;
+        max-width: 500px;
+        margin: auto;
+        width: 100%
+    }
+
+    .intro-photo-wrap img {
+        height: 440px
+    }
+
+    .intro h2,
+    .center-heading h2,
+    .celebration h2,
+    .wishes-section h2 {
+        font-size: 45px
+    }
+
+    .family-grid {
+        grid-template-columns: 1fr;
+        gap: 14px
+    }
+
+    .family-heart {
+        margin: -3px auto
+    }
+
+    .family-card {
+        padding: 36px 20px
+    }
+
+    .countdown-content h2 {
+        font-size: 34px
+    }
+
+    .count-box {
+        width: 75px;
+        height: 88px
+    }
+
+    .count-box strong {
+        font-size: 31px
+    }
+
+    .countdown-flower {
+        font-size: 70px
+    }
+
+    .celebration-layout {
+        grid-template-columns: 1fr;
+        gap: 48px
+    }
+
+    .celebration-photo {
+        max-width: 520px;
+        margin: auto;
+        width: 100%
+    }
+
+    .celebration-photo img {
+        height: 510px
+    }
+
+    .celebration-copy {
+        max-width: 570px;
+        margin: auto
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 220px 220px
+    }
+
+    .gallery-item-1 {
+        grid-row: span 2
+    }
+
+    .gallery-item-2 {
+        grid-column: 2;
+        grid-row: 1
+    }
+
+    .gallery-item-3 {
+        grid-column: 2;
+        grid-row: 2
+    }
+
+    .gallery-item-4 {
+        grid-column: 1;
+        grid-row: 3
+    }
+
+    .gallery-item-5 {
+        display: block;
+        grid-column: 2;
+        grid-row: 3
+    }
+
+    .finale {
+        min-height: 560px
+    }
+
+    footer {
+        padding: 0 5%;
+        font-size: 7px;
+        letter-spacing: .1em
+    }
+}
+
+@media(max-width:480px) {
+    .hero {
+        min-height: 760px;
+        min-height: 100svh
+    }
+
+    .hero-image {
+        background-position: 52% center
+    }
+
+    .hero-content {
+        padding-left: 14px;
+        padding-right: 14px
+    }
+
+    .hero-eyebrow {
+        font-size: 8px;
+        letter-spacing: .2em
+    }
+
+    .hero-date {
+        font-size: 8px;
+        letter-spacing: .08em
+    }
+
+    .hero-bottom {
+        left: 6%;
+        font-size: 7px
+    }
+
+    .hero-seal {
+        display: none
+    }
+
+    .section-pad {
+        padding: 70px 6%
+    }
+
+    .intro-photo-wrap img {
+        height: 380px
+    }
+
+    .intro h2,
+    .center-heading h2,
+    .celebration h2,
+    .wishes-section h2 {
+        font-size: 39px
+    }
+
+    .countdown-section {
+        min-height: 480px
+    }
+
+    .countdown-content {
+        padding: 70px 10px
+    }
+
+    .countdown-content h2 {
+        font-size: 29px
+    }
+
+    .countdown-grid {
+        gap: 7px
+    }
+
+    .count-box {
+        width: 68px;
+        height: 80px
+    }
+
+    .count-box strong {
+        font-size: 28px
+    }
+
+    .count-box span {
+        font-size: 8px
+    }
+
+    .count-date {
+        font-size: 9px;
+        letter-spacing: .1em
+    }
+
+    .celebration-photo img {
+        height: 420px
+    }
+
+    .gallery-grid {
+        gap: 8px;
+        grid-template-rows: 170px 170px 170px
+    }
+
+    .wish-list {
+        grid-template-columns: 1fr
+    }
+
+    .finale {
+        min-height: 510px
+    }
+
+    .finale h2 {
+        font-size: 48px
+    }
+
+    footer {
+        height: auto;
+        min-height: 85px;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        padding: 20px 12px
+    }
+
+    footer span {
+        font-size: 7px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+    }
+}
+
+.wedding-footer {
+    text-align: center;
+    padding: 25px 50px 28px;
+    background: #f4eafa;
+    color: #80658f;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-mark {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #85649a;
+}
+
+.footer-mark i {
+    color: #c58abf;
+}
+
+.crafted-credit {
+    margin-top: 12px;
+    color: #80658f;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.crafted-credit span:first-child {
+    color: #c17caf;
+}
+
+.crafted-credit strong {
+    color: #79519a;
+    font-weight: 700;
+}
+
+.credit-arrow {
+    display: inline-block;
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+.crafted-credit:hover {
+    color: #a36ab5;
+}
+
+.crafted-credit:hover .credit-arrow {
+    transform: translate(4px, -4px);
+}
+
+
+/* ===== MOBILE HERO BACKGROUND ===== */
+@media (max-width: 800px) {
+    .hero-image {
+        background-image: url('/images/ghibli-couple-m.png');
+        background-size: cover;
+        background-position: center 15%;
+        background-repeat: no-repeat;
+        transform: scale(1.015);
+    }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 480px) {
+    .hero-image {
+        background-image: url('/images/ghibli-couple-m1.png');
+        background-position: center 12%;
+        background-size: cover;
+    }
+}
+
+
+
+/* ==========================================
+   MOBILE HERO - COMPACT LUXURY LAYOUT
+========================================== */
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 100svh;
+        height: auto;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Mobile background */
+    .hero-image {
+        position: absolute;
+        inset: 0;
+        background-image: url('/images/ghibli-couple-m.png');
+        background-size: cover;
+        background-position: center 12%;
+        background-repeat: no-repeat;
+    }
+
+    /* Keep text readable */
+    .hero-wash {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(180deg,
+                rgba(45, 30, 53, .38) 0%,
+                rgba(45, 30, 53, .28) 45%,
+                rgba(45, 30, 53, .58) 100%);
+    }
+
+    /* Main content */
+    .hero .hero-content {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 105px 22px 100px;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    /* Kicker */
+    .hero .hero-kicker {
+        font-size: clamp(13px, 3.5vw, 16px);
+        margin: 0 0 15px;
+        letter-spacing: .035em;
+    }
+
+    /* Couple names */
+    .hero h1 {
+        font-size: clamp(43px, 11.5vw, 60px);
+        line-height: .94;
+        letter-spacing: -.055em;
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .hero h1 .h1-line {
+        display: block;
+        white-space: nowrap;
+    }
+
+    .hero h1 em {
+        padding-right: .08em;
+    }
+
+    /* Subtitle */
+    .hero .hero-subtitle {
+        font-size: clamp(13px, 3.6vw, 16px);
+        line-height: 1.4;
+        margin: 17px 0 24px;
+    }
+
+    /* Date */
+    .hero .hero-date {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 0;
+        margin-bottom: 24px;
+        font-size: 9px;
+        letter-spacing: .06em;
+        white-space: nowrap;
+    }
+
+    .hero .hero-date b {
+        font-size: 10px;
+    }
+
+    .hero .hero-date .date-line {
+        flex: 1;
+        min-width: 8px;
+    }
+
+    /* Buttons */
+    .hero .hero-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 11px;
+    }
+
+    .hero .round-link {
+        width: 100%;
+        max-width: 100%;
+        min-height: 48px;
+        padding: 12px 18px;
+        box-sizing: border-box;
+        font-size: 12px;
+        justify-content: center;
+    }
+
+    .hero .round-link span {
+        margin-left: 12px;
+    }
+
+    .hero .round-link.solid {
+        background: #fff;
+        color: #5c4668;
+    }
+
+    /* Remove unnecessary decorative elements */
+    .hero .hero-side-note,
+    .hero .hero-seal {
+        display: none;
+    }
+
+    /* Scroll indicator */
+    .hero .hero-bottom {
+        position: absolute;
+        z-index: 4;
+        left: 22px;
+        right: 22px;
+        bottom: 20px;
+        font-size: 8px;
+        letter-spacing: .12em;
+    }
+
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+
+    .hero .hero-content {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .hero h1 {
+        font-size: clamp(39px, 11vw, 45px);
+    }
+
+    .hero .hero-kicker {
+        font-size: 13px;
+    }
+
+    .hero .hero-subtitle {
+        font-size: 13px;
+    }
+
+    .hero .hero-date {
+        font-size: 8px;
+        gap: 6px;
+    }
+
+}
+
+
+/* Hide hero buttons on mobile only */
+@media (max-width: 600px) {
+    .hero .hero-actions {
+        display: none !important;
+    }
+
+    .hero .hero-subtitle {
+        margin-bottom: 28px;
+    }
+
+    .hero .hero-date {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero .hero-date .date-line {
+        flex: 0 0 35px;
+        min-width: 35px;
+        max-width: 35px;
+    }
+
+    .hero .hero-date {
+        justify-content: center;
+        gap: 8px;
+    }
+}
+
+
+/* ==========================================
+   LAPTOP & DESKTOP HERO RESPONSIVE DESIGN
+========================================== */
+
+/* Large desktop */
+@media (min-width: 1400px) {
+
+    .site-shell .hero {
+        min-height: 100svh;
+    }
+
+    .site-shell .hero .hero-content {
+        max-width: 1050px;
+        padding: 110px 6.5% 90px;
+    }
+
+    .hero h1 {
+        font-size: clamp(90px, 8vw, 132px);
+        line-height: .91;
+    }
+
+    .hero .hero-kicker {
+        font-size: 20px;
+    }
+
+    .hero .hero-subtitle {
+        font-size: 19px;
+        margin: 28px 0 38px;
+    }
+
+    .hero-date {
+        max-width: 800px;
+    }
+}
+
+/* Standard laptop screens */
+@media (min-width: 901px) and (max-width: 1399px) {
+
+    .site-shell .hero {
+        min-height: 100svh;
+        align-items: center;
+    }
+
+    .site-shell .hero .hero-content {
+        width: 65%;
+        max-width: 850px;
+        padding: 105px 5.5% 85px;
+        box-sizing: border-box;
+        text-align: left;
+    }
+
+    .hero h1 {
+        font-size: clamp(68px, 7.2vw, 100px);
+        line-height: .94;
+        letter-spacing: -.05em;
+    }
+
+    .hero .hero-kicker {
+        font-size: 17px;
+        margin-bottom: 16px;
+    }
+
+    .hero .hero-subtitle {
+        font-size: 16px;
+        margin: 22px 0 30px;
+    }
+
+    .hero-date {
+        max-width: 620px;
+        gap: 12px;
+        margin-bottom: 30px;
+        font-size: 11px;
+    }
+
+    .hero .hero-actions {
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .hero .round-link {
+        min-height: 48px;
+        padding: 13px 24px;
+        font-size: 12px;
+    }
+
+    .hero .hero-side-note {
+        right: 2.5%;
+    }
+
+    .hero .hero-bottom {
+        bottom: 28px;
+    }
+
+    .hero .hero-seal {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* ==========================================
+   DESKTOP BACKGROUND
+========================================== */
+
+@media (min-width: 801px) {
+
+    .hero-image {
+        position: absolute;
+        inset: 0;
+        background-image: url('/images/ghibli-couple1.png');
+        background-size: cover;
+        background-position: center 35%;
+        background-repeat: no-repeat;
+        transform: none;
+    }
+
+    .hero-wash {
+        background:
+            linear-gradient(90deg,
+                rgba(43, 31, 52, .48) 0%,
+                rgba(56, 41, 66, .20) 48%,
+                rgba(56, 41, 66, .08) 100%),
+            linear-gradient(0deg,
+                rgba(38, 26, 46, .28),
+                transparent 45%);
+    }
+}
+
+
+@media (max-width: 600px) {
+    .hero .hero-actions {
+        display: none !important;
+    }
+}
+
+
+/* ==========================================
+   WEDDING CALENDAR — PREMIUM GHIBLI THEME
+========================================== */
+
+.storybook-calendar {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 75px 6%;
+    color: #f8edf7;
+
+    background:
+        linear-gradient(115deg,
+            rgba(39, 29, 49, .91),
+            rgba(76, 53, 85, .83),
+            rgba(48, 37, 60, .91)),
+        url('/images/ghibli-couple.png') center 42% / cover no-repeat;
+}
+
+/* Background glow */
+
+.storybook-calendar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 15% 20%,
+            rgba(190, 145, 191, .2),
+            transparent 38%),
+        radial-gradient(circle at 90% 85%,
+            rgba(211, 172, 124, .13),
+            transparent 35%);
+    pointer-events: none;
+}
+
+/* MAIN LAYOUT */
+
+.storybook-calendar-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1080px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: center;
+    gap: 55px;
+}
+
+/* LEFT CONTENT */
+
+.calendar-intro {
+    animation: calendarFade .9s ease both;
+}
+
+.calendar-intro .eyebrow {
+    color: #d8b7d9;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.calendar-ornament {
+    color: #d8b77d;
+    font-size: 19px;
+    margin: 22px 0 15px;
+}
+
+.calendar-intro h2 {
+    margin: 0 0 17px;
+    font: 400 clamp(34px, 3.7vw, 49px)/1.1 'Playfair Display', Georgia, serif;
+    letter-spacing: -.04em;
+    color: #fff5fb;
+}
+
+.calendar-intro h2 em {
+    color: #d8addb;
+}
+
+.calendar-intro .body-copy {
+    max-width: 370px;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #d2c3d3;
+}
+
+/* DATE NOTE */
+
+.calendar-love-note {
+    position: relative;
+    width: 195px;
+    margin-top: 23px;
+    padding: 15px 18px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, .09);
+    border: 1px solid rgba(255, 255, 255, .19);
+    backdrop-filter: blur(12px);
+    border-radius: 3px;
+    box-shadow: 0 12px 35px rgba(15, 8, 24, .2);
+}
+
+.calendar-love-note>span {
+    font-size: 8px;
+    letter-spacing: .2em;
+    color: #e0c6df;
+}
+
+.calendar-love-note strong {
+    display: block;
+    font: 400 59px/.95 'Playfair Display', serif;
+    color: #e0b9dc;
+    margin: 9px 0;
+}
+
+.calendar-love-note p {
+    font-size: 8px;
+    letter-spacing: .13em;
+    color: #e0d1df;
+}
+
+.calendar-heart {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    color: #e3a9c5;
+    animation: heartBeat 2s infinite;
+}
+
+.calendar-signature {
+    margin-top: 17px;
+    font: italic 14px 'Playfair Display', serif;
+    color: #dfbfdc;
+}
+
+/* CALENDAR CARD */
+
+.storybook-calendar-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+
+    background: #fdf8fc;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 5px;
+    overflow: hidden;
+
+    box-shadow: 0 25px 65px rgba(12, 5, 22, .35);
+
+    animation: calendarFloat 7s ease-in-out infinite;
+}
+
+/* SKY HEADER */
+
+.calendar-sky {
+    height: 145px;
+    position: relative;
+    overflow: hidden;
+
+    background:#65536e;
+}
+
+.calendar-sun {
+    position: absolute;
+    top: 20px;
+    right: 55px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+
+    background: #f6dfae;
+    box-shadow: 0 0 35px rgba(255, 226, 172, .7);
+
+    animation: sunGlow 4s ease-in-out infinite;
+}
+
+/* CLOUDS */
+
+.calendar-cloud {
+    position: absolute;
+    width: 85px;
+    height: 22px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, .45);
+    filter: blur(1px);
+    animation: cloudMove 12s ease-in-out infinite alternate;
+}
+
+.calendar-cloud::before,
+.calendar-cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.calendar-cloud::before {
+    width: 35px;
+    height: 35px;
+    left: 15px;
+    top: -14px;
+}
+
+.calendar-cloud::after {
+    width: 28px;
+    height: 28px;
+    right: 12px;
+    top: -9px;
+}
+
+.cloud-one {
+    top: 40px;
+    left: 25px;
+}
+
+.cloud-two {
+    top: 85px;
+    right: 15px;
+    transform: scale(.7);
+    animation-delay: -5s;
+}
+
+/* MONTH HEADING */
+
+.calendar-month-heading {
+    position: absolute;
+    z-index: 2;
+    left: 24px;
+    bottom: 16px;
+}
+
+.calendar-month-heading>span {
+    font-size: 8px;
+    letter-spacing: .2em;
+    color: #f4e2ef;
+}
+
+.calendar-month-heading h3 {
+    margin: 4px 0;
+    font: 400 35px 'Playfair Display', serif;
+    color: #fff;
+}
+
+.calendar-month-heading h3 i {
+    font-size: 21px;
+    color: #f1c9de;
+}
+
+.calendar-month-heading p {
+    margin: 0;
+    font: italic 11px 'Playfair Display', serif;
+    color: #f5e8f3;
+}
+
+.calendar-bird {
+    position: absolute;
+    color: #fff0fa;
+    font-size: 19px;
+}
+
+.bird-one {
+    top: 27px;
+    right: 135px;
+}
+
+.bird-two {
+    top: 60px;
+    right: 100px;
+}
+
+/* CALENDAR PAPER */
+
+.calendar-paper {
+    padding: 20px 24px 14px;
+    background: #fcf8fb;
+    color: #64516c;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+    align-items: center;
+}
+
+.calendar-weekdays {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e9dce9;
+}
+
+.calendar-weekdays span {
+    font-size: 8px;
+    font-weight: 700;
+    color: #9a7da0;
+    letter-spacing: .08em;
+}
+
+.calendar-days {
+    row-gap: 5px;
+    padding-top: 10px;
+}
+
+.calendar-day {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    margin: auto;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    color: #75667b;
+    font-size: 12px;
+
+    transition: .3s ease;
+}
+
+.calendar-day:not(.wedding-day):hover {
+    background: #eddfed;
+    color: #8c6594;
+    transform: scale(1.1);
+}
+
+.calendar-day.wedding-day {
+    color: #fff;
+    font-weight: 700;
+    background: #9872a1;
+    box-shadow: 0 0 0 4px #eadbea;
+    animation: weddingPulse 2.5s infinite;
+}
+
+.wedding-day-flower {
+    position: absolute;
+    top: -7px;
+    right: -6px;
+    font-size: 11px;
+    color: #c9a66d;
+    animation: flowerSpin 8s linear infinite;
+}
+
+/* BOTTOM NOTE */
+
+.calendar-bottom-note {
+    margin-top: 15px;
+    padding: 11px 0 3px;
+
+    border-top: 1px solid #eadfea;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.calendar-bottom-note p {
+    font-size: 8px;
+    letter-spacing: .13em;
+    color: #977ba0;
+}
+
+.calendar-bottom-note span {
+    color: #c5a16b;
+}
+
+/* CARD FOOTER */
+
+.calendar-card-footer {
+    min-height: 51px;
+    padding: 10px 20px;
+
+    background: #eee2ee;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-card-footer>span {
+    font-size: 8px;
+    letter-spacing: .12em;
+    color: #896e91;
+}
+
+.calendar-card-footer strong {
+    font: italic 16px 'Playfair Display', serif;
+    color: #896b95;
+}
+
+.calendar-card-footer i {
+    color: #c18da9;
+}
+
+/* FLOATING DECORATIONS */
+
+.calendar-decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.calendar-petal {
+    position: absolute;
+    color: #e0c1df;
+    opacity: .5;
+    animation: petalDrift 8s ease-in-out infinite;
+}
+
+.petal-one {
+    top: 12%;
+    left: 7%;
+    font-size: 25px;
+}
+
+.petal-two {
+    top: 65%;
+    left: 4%;
+    font-size: 19px;
+    animation-delay: -3s;
+}
+
+.petal-three {
+    top: 20%;
+    right: 7%;
+    font-size: 24px;
+    animation-delay: -5s;
+}
+
+.petal-four {
+    bottom: 10%;
+    right: 8%;
+    font-size: 28px;
+    animation-delay: -2s;
+}
+
+.calendar-butterfly {
+    position: absolute;
+    top: 40%;
+    right: 4%;
+    font-size: 21px;
+    animation: butterflyFly 7s ease-in-out infinite;
+}
+
+.calendar-ground-decoration {
+    position: absolute;
+    bottom: -15px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    color: #d4b1d7;
+    font-size: 34px;
+    opacity: .2;
+    pointer-events: none;
+}
+
+/* ANIMATIONS */
+
+@keyframes calendarFade {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes calendarFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes sunGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 30px rgba(255, 226, 172, .55);
+    }
+
+    50% {
+        box-shadow: 0 0 48px rgba(255, 226, 172, .9);
+    }
+}
+
+@keyframes cloudMove {
+    from {
+        translate: -7px 0;
+    }
+
+    to {
+        translate: 13px 4px;
+    }
+}
+
+@keyframes petalDrift {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0);
+    }
+
+    50% {
+        transform: translate(12px, -18px) rotate(30deg);
+    }
+}
+
+@keyframes butterflyFly {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translate(-20px, -18px) rotate(12deg);
+    }
+}
+
+@keyframes weddingPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 4px #eadbea;
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(152, 114, 161, .15);
+    }
+}
+
+@keyframes flowerSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .storybook-calendar {
+        padding: 65px 6%;
+    }
+
+    .storybook-calendar-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .calendar-intro {
+        text-align: center;
+    }
+
+    .calendar-intro .body-copy {
+        margin: auto;
+    }
+
+    .calendar-love-note {
+        margin: 20px auto 0;
+    }
+
+    .storybook-calendar-card {
+        width: min(440px, 100%);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .storybook-calendar {
+        padding: 55px 18px;
+    }
+
+    .storybook-calendar-inner {
+        gap: 25px;
+    }
+
+    .calendar-intro h2 {
+        font-size: clamp(32px, 8vw, 42px);
+    }
+
+    .calendar-intro .body-copy {
+        font-size: 11px;
+        padding: 0 5px;
+    }
+
+    .calendar-ornament {
+        margin: 17px 0 12px;
+    }
+
+    .calendar-love-note {
+        width: 175px;
+        padding: 13px;
+    }
+
+    .calendar-love-note strong {
+        font-size: 51px;
+    }
+
+    .storybook-calendar-card {
+        animation: none;
+    }
+
+    .calendar-sky {
+        height: 125px;
+    }
+
+    .calendar-month-heading {
+        left: 18px;
+        bottom: 14px;
+    }
+
+    .calendar-month-heading h3 {
+        font-size: 30px;
+    }
+
+    .calendar-paper {
+        padding: 17px 9px 12px;
+    }
+
+    .calendar-days {
+        row-gap: 4px;
+    }
+
+    .calendar-day {
+        width: 29px;
+        height: 29px;
+        font-size: 11px;
+    }
+
+    .calendar-weekdays span {
+        font-size: 7px;
+    }
+
+    .calendar-card-footer {
+        padding: 10px 12px;
+    }
+
+    .calendar-card-footer strong {
+        font-size: 14px;
+    }
+
+    .calendar-butterfly {
+        right: 2%;
+    }
+
+    .calendar-petal {
+        opacity: .25;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+    .calendar-day {
+        width: 25px;
+        height: 25px;
+        font-size: 10px;
+    }
+
+    .calendar-card-footer strong {
+        font-size: 12px;
+    }
+
+    .calendar-month-heading h3 {
+        font-size: 27px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .storybook-calendar *,
+    .storybook-calendar *::before,
+    .storybook-calendar *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* WEDDING VENUE MAP */
+.venue-map-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  background: #fffaf8;
+}
+
+.venue-map-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.venue-map-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  color: #563b50;
+  margin: 12px 0;
+}
+
+.venue-map-heading h2 em {
+  color: #b87991;
+}
+
+.venue-map-heading p {
+  color: #897781;
+  font-size: 14px;
+}
+
+.venue-map-card {
+  max-width: 1050px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 15px 45px rgba(95, 55, 75, 0.10);
+  border: 1px solid #f1e3e8;
+}
+
+.venue-map-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px 30px;
+  flex-wrap: wrap;
+}
+
+.venue-map-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f8e9ef;
+  color: #a65d7b;
+  font-size: 25px;
+}
+
+.venue-map-info small {
+  color: #b87991;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.venue-map-info h3 {
+  font-family: 'Playfair Display', serif;
+  color: #563b50;
+  font-size: 20px;
+  margin: 5px 0;
+}
+
+.venue-map-info p {
+  color: #897781;
+  font-size: 13px;
+  margin: 0;
+}
+
+.venue-directions-btn {
+  margin-left: auto;
+  padding: 12px 22px;
+  border-radius: 30px;
+  background: #9e637c;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.3s ease;
+}
+
+.venue-directions-btn:hover {
+  background: #70445b;
+  transform: translateY(-2px);
+}
+
+.venue-map-frame {
+  height: 400px;
+  width: 100%;
+}
+
+.venue-map-frame iframe {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .venue-map-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .venue-map-info {
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .venue-map-info h3 {
+    font-size: 17px;
+  }
+
+  .venue-directions-btn {
+    width: 100%;
+    text-align: center;
+    margin-left: 0;
+  }
+
+  .venue-map-frame {
+    height: 300px;
+  }
+}

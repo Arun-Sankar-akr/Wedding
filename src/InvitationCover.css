@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap');
+
+.invitation-page {
+  --plum: #4a2458;
+  --magenta: #a92b78;
+  --gold: #b58a3c;
+  --ivory: #fff8ee;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Full-screen cover, card centered both ways */
+.invitation-cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 24px 16px;
+  overflow: hidden;
+  background: #e9d9ed;
+}
+
+.cover-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('/images/wedding-cover-art.png') center 42% / cover no-repeat;
+  animation: coverZoom 18s ease-in-out infinite alternate;
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(40, 18, 52, 0.45), rgba(40, 18, 52, 0.08) 70%);
+}
+
+/* Card with scooped corners */
+.invite-arch {
+  --fill: rgba(255, 248, 238, 0.95);
+  --r: 42px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 460px);
+  box-sizing: border-box;
+  padding: clamp(30px, 5vh, 50px) 30px;
+  filter: drop-shadow(0 24px 40px rgba(35, 12, 45, 0.45));
+  color: var(--plum);
+  text-align: center;
+  animation: archRise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.invite-arch,
+.invite-arch::before,
+.invite-arch::after {
+  background:
+    radial-gradient(circle at 0 0, transparent var(--r), var(--fill) calc(var(--r) + 1px)) top left,
+    radial-gradient(circle at 100% 0, transparent var(--r), var(--fill) calc(var(--r) + 1px)) top right,
+    radial-gradient(circle at 0 100%, transparent var(--r), var(--fill) calc(var(--r) + 1px)) bottom left,
+    radial-gradient(circle at 100% 100%, transparent var(--r), var(--fill) calc(var(--r) + 1px)) bottom right;
+  background-size: 51% 51%;
+  background-repeat: no-repeat;
+}
+
+/* Gold line that follows the same shape */
+.invite-arch::before,
+.invite-arch::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.invite-arch::before {
+  --fill: var(--gold);
+  inset: 10px;
+  --r: 39px;
+}
+
+.invite-arch::after {
+  --fill: #fff8ee;
+  inset: 12px;
+  --r: 40px;
+}
+
+.invite-vel {
+  width: auto;
+  height: clamp(32px, 5.5vh, 52px);
+  fill: var(--gold);
+}
+
+.invite-blessing {
+  max-width: 230px;
+  margin: 10px 0 0;
+  font: 500 13px/1.5 'DM Sans', sans-serif;
+  color: #8a6425;
+}
+
+.invite-families,
+.invite-text {
+  margin: clamp(10px, 2vh, 20px) 0 0;
+  font: italic 500 clamp(16px, 2.3vh, 19px)/1.4 'Cormorant Garamond', serif;
+}
+
+.invite-names {
+  display: flex;
+  flex-direction: column;
+  margin: clamp(6px, 1.2vh, 14px) 0 0;
+  font: 400 clamp(36px, min(11vw, 7vh), 60px)/1.1 'Marcellus', serif;
+  color: var(--plum);
+}
+
+.invite-names em {
+  font: italic 600 0.65em/1 'Cormorant Garamond', serif;
+  color: var(--magenta);
+}
+
+/* Date: big day number between weekday and month */
+.invite-date {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  margin-top: clamp(14px, 2.5vh, 24px);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.invite-date strong {
+  padding: 0 18px;
+  border-left: 1px solid var(--gold);
+  border-right: 1px solid var(--gold);
+  font: 400 clamp(34px, 5.5vh, 48px)/1.1 'Marcellus', serif;
+  color: var(--magenta);
+}
+
+.invite-btn {
+  min-height: 48px;
+  margin-top: clamp(18px, 3vh, 28px);
+  padding: 12px 38px;
+  border: 0;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--magenta), var(--plum));
+  color: var(--ivory);
+  font: 700 14px 'DM Sans', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(74, 36, 88, 0.35);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.invite-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px rgba(74, 36, 88, 0.45);
+}
+
+.invite-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Falling petals */
+.cover-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cover-petals span {
+  position: absolute;
+  top: -30px;
+  left: calc(var(--i) * 9% + 2%);
+  width: 11px;
+  height: 17px;
+  border-radius: 100% 0 100% 0;
+  background: #e56ab3;
+  animation: petalFall calc(9s + var(--i) * 0.7s) linear infinite;
+  animation-delay: calc(var(--i) * -1.6s);
+}
+
+@keyframes petalFall {
+  to { transform: translate(80px, 115vh) rotate(420deg); }
+}
+
+@keyframes coverZoom {
+  to { transform: scale(1.08); }
+}
+
+@keyframes archRise {
+  from { opacity: 0; transform: translateY(40px); }
+}
+
+@media (max-width: 600px) {
+  .cover-background {
+    background-image: url('/images/wedding-cover-mobile.png');
+    background-position: center;
+  }
+
+  .invite-arch {
+    width: min(100%, 380px);
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cover-petals { display: none; }
+}
