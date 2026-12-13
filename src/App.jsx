@@ -300,7 +300,7 @@ function App() {
           </div>
 
           <div className="intro-photo-wrap">
-            <img src="/images/couple-closeup.jpg" alt="Swetha B and Chandru S" />
+            <img src="/images/couple-sides.jpg" alt="Swetha B and Chandru S" />
             <span className="photo-caption">A moment to remember</span>
             <span className="photo-flower">✿</span>
           </div>
