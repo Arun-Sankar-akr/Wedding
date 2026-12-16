@@ -9,11 +9,11 @@ const weddingDate = new Date(WEDDING_ISO);
 const TZ = 'Asia/Kolkata';
 
 const gallery = [
-  { src: '/images/couple-closeup.jpg', alt: 'Swetha B and Chandru S together' },
-  { src: '/images/couple-portrait.jpg', alt: 'A portrait of the couple' },
-  { src: '/images/couple-flowers.jpg', alt: 'The couple holding flowers' },
-  { src: '/images/couple-full.jpg', alt: 'Swetha B and Chandru S standing together' },
-  { src: '/images/couple-side.jpg', alt: 'A candid moment together' },
+  { src: '/images/G1.jpeg', alt: 'Swetha B and Chandru S together' },
+  { src: '/images/G4.jpeg', alt: 'A portrait of the couple' },
+  { src: '/images/G3.jpeg', alt: 'The couple holding flowers' },
+  { src: '/images/G2.jpeg', alt: 'Swetha B and Chandru S standing together' },
+  { src: '/images/G5.jpeg', alt: 'A candid moment together' },
 ];
 
 function getCountdown() {
@@ -300,7 +300,7 @@ function App() {
           </div>
 
           <div className="intro-photo-wrap">
-            <img src="/images/couple-sides.jpg" alt="Swetha B and Chandru S" />
+            <img src="/images/1.jpg" alt="Swetha B and Chandru S" />
             <span className="photo-caption">A moment to remember</span>
             <span className="photo-flower">✿</span>
           </div>
@@ -492,7 +492,7 @@ function App() {
 
           <div className="celebration-layout">
             <div className="celebration-photo">
-              <img src="/images/couple-portrait.jpg" alt="The couple celebrating" />
+              <img src="/images/2.jpg" alt="The couple celebrating" />
               <span className="photo-stamp">LOVE<br />2027</span>
             </div>
 
