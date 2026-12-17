@@ -1,5 +1,5 @@
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useRef } from 'react';
 import InvitationCover from './InvitationCover';
 import Wishes from './components/Wishes.jsx';
 import './hero.css';
@@ -15,6 +15,8 @@ const gallery = [
   { src: '/images/G2.jpeg', alt: 'Swetha B and Chandru S standing together' },
   { src: '/images/G5.jpeg', alt: 'A candid moment together' },
 ];
+
+const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
 function getCountdown() {
   const diff = Math.max(0, weddingDate.getTime() - Date.now());
@@ -79,6 +81,42 @@ function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [activePhoto]);
+
+  // Calendar page turn (December -> January)
+  const [calTurned, setCalTurned] = useState(false);
+  const calRef = useRef(null);
+
+  useEffect(() => {
+    const el = calRef.current;
+    if (!el || !invitationOpened) return;
+
+    let timer;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          timer = setTimeout(() => setCalTurned(true), 900);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      clearTimeout(timer);
+    };
+  }, [invitationOpened]);
+
+  // Cross off the December days that have already passed
+  const decCrossUntil = useMemo(() => {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth();
+    if (y > 2026) return 31;
+    if (y === 2026 && m === 11) return now.getDate() - 1;
+    return 0;
+  }, []);
 
   const { dateLabel, weekday, numeric } = useMemo(() => {
     const f = (opts) =>
@@ -169,7 +207,27 @@ function App() {
     ['Gallery', 'gallery'],
     ['Wishes', 'wishes'],
   ];
+  const [linkCopied, setLinkCopied] = useState(false);
 
+  const shareInvite = async () => {
+    const data = {
+      title: 'Wedding of Swetha B and Chandru S',
+      text: `You're invited to the wedding of Swetha B and Chandru S on ${dateLabel}.`,
+      url: window.location.href,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(data);
+      } else {
+        await navigator.clipboard.writeText(data.url);
+        setLinkCopied(true);
+        setTimeout(() => setLinkCopied(false), 2200);
+      }
+    } catch {
+      // share cancelled
+    }
+  };
   // IMPORTANT: Show invitation cover first.
   if (!invitationOpened) {
     return <InvitationCover onOpen={handleOpenInvitation} />;
@@ -307,21 +365,151 @@ function App() {
         </section>
 
         {/* STORYBOOK CALENDAR */}
-        <section className="storybook-calendar" id="wedding-calendar">
+        {/* WEDDING CALENDAR */}
+        <section className="rc-section" id="wedding-calendar">
+          <div className="rc-inner">
 
-          <div className="calendar-decorations" aria-hidden="true">
-            <span className="calendar-petal petal-one">✿</span>
-            <span className="calendar-petal petal-two">❀</span>
-            <span className="calendar-petal petal-three">✧</span>
-            <span className="calendar-petal petal-four">✿</span>
-            <span className="calendar-butterfly">🦋</span>
-          </div>
+            {/* LEFT: hanging wall calendar */}
+            <div className="rc-hang">
+              <svg className="rc-string" viewBox="0 0 440 80" aria-hidden="true">
+                <path d="M220 8 L52 80" />
+                <path d="M220 8 L388 80" />
+                <circle cx="220" cy="8" r="6" className="rc-nail-head" />
+              </svg>
 
-          <div className="storybook-calendar-inner">
+              <div
+                ref={calRef}
+                className={`rc-calendar ${calTurned ? 'is-turned' : ''}`}
+                onClick={() => setCalTurned((t) => !t)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setCalTurned((t) => !t);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-pressed={calTurned}
+                aria-label="Turn the calendar page between December 2026 and January 2027"
+              >
+                <div className="rc-coils" aria-hidden="true">
+                  {Array.from({ length: 9 }, (_, i) => <span key={i} />)}
+                </div>
 
-            <div className="calendar-intro">
+                {/* JANUARY 2027 (underneath) */}
+                <div className="rc-jan">
+                  <div className="rc-photo">
+                    <img src="/images/G1.jpeg" alt="Swetha B and Chandru S" />
+                    <div className="rc-photo-shade" />
+                  </div>
+
+                  <div className="rc-month">
+                    <small>THE WEDDING MONTH</small>
+                    <h3>January <span>2027</span></h3>
+                  </div>
+
+                  <div className="rc-paper">
+                    <div className="rc-weekdays">
+                      {WEEKDAYS.map((d) => <span key={d}>{d}</span>)}
+                    </div>
+
+                    <div className="rc-days">
+                      {Array.from({ length: 5 }, (_, i) => <span key={`e-${i}`} />)}
+
+                      {Array.from({ length: 31 }, (_, i) => {
+                        const day = i + 1;
+                        const isWedding = day === 28;
+
+                        return (
+                          <div
+                            key={day}
+                            className={`rc-day ${isWedding ? 'rc-wedding' : ''}`}
+                            aria-label={
+                              isWedding
+                                ? 'January 28, 2027 - Wedding day'
+                                : `January ${day}, 2027`
+                            }
+                          >
+                            {day}
+                            {isWedding && (
+                              <svg className="rc-pen" viewBox="0 0 60 60" aria-hidden="true">
+                                <path
+                                  pathLength="1"
+                                  d="M30 5 C47 3 58 17 55 32 C52 47 38 57 25 54 C10 51 2 38 6 24 C10 11 24 6 38 9"
+                                />
+                              </svg>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="rc-foot">
+                      <span>With love</span>
+                      <strong>Swetha B <i>&</i> Chandru S</strong>
+                    </div>
+                  </div>
+
+                  <div className="rc-curl" aria-hidden="true" />
+                  <div className="rc-jan-shade" aria-hidden="true" />
+                </div>
+
+                {/* DECEMBER 2026 (the page that turns away) */}
+                <div className="rc-turn" aria-hidden={calTurned}>
+                  <div className="rc-face rc-front">
+                    <div className="rc-photo">
+                      <img src="/images/G3.jpeg" alt="" />
+                      <div className="rc-photo-shade" />
+                    </div>
+
+                    <div className="rc-month">
+                      <small>THE MONTH BEFORE</small>
+                      <h3>December <span>2026</span></h3>
+                    </div>
+
+                    <div className="rc-paper">
+                      <div className="rc-weekdays">
+                        {WEEKDAYS.map((d) => <span key={d}>{d}</span>)}
+                      </div>
+
+                      <div className="rc-days">
+                        {Array.from({ length: 2 }, (_, i) => <span key={`d-${i}`} />)}
+
+                        {Array.from({ length: 31 }, (_, i) => {
+                          const day = i + 1;
+                          return (
+                            <div
+                              key={day}
+                              className={`rc-day ${day <= decCrossUntil ? 'rc-crossed' : ''}`}
+                            >
+                              {day}
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="rc-foot">
+                        <span>Almost there</span>
+                        <strong>The last page before <i>forever</i></strong>
+                      </div>
+                    </div>
+
+                    <div className="rc-front-shade" aria-hidden="true" />
+                  </div>
+
+                  <div className="rc-face rc-back" aria-hidden="true" />
+                </div>
+              </div>
+
+              <p className="rc-hint">
+                {calTurned ? 'Tap to see December' : 'Tap to turn the page'}
+              </p>
+            </div>
+
+            {/* RIGHT: stationery-style details */}
+            {/* RIGHT: invitation card */}
+            <div className="rc-copy">
               <p className="eyebrow">02 / A DATE TO REMEMBER</p>
-              <div className="calendar-ornament">✧　❀　✧</div>
 
               <h2>
                 A beautiful day,
@@ -330,94 +518,78 @@ function App() {
               </h2>
 
               <p className="body-copy">
-                Every beautiful story has a special date.
-                Ours is a day filled with love, laughter,
-                blessings and the beginning of forever.
+                Every beautiful story has a special date. Ours is a day filled
+                with love, laughter, blessings and the beginning of forever.
               </p>
 
-              <div className="calendar-love-note">
-                <span>OUR SPECIAL DAY</span>
-                <strong>28</strong>
-                <p>THURSDAY · JANUARY 2027</p>
-                <div className="calendar-heart">♡</div>
+              <div className="rk-card">
+                <div className="rk-card-head">
+                  <span className="rk-line" />
+                  <span>SAVE THE DATE</span>
+                  <span className="rk-line" />
+                </div>
+
+                <div className="rk-row">
+                  <span className="rk-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                      <path d="M3.5 10h17M8 3v4M16 3v4" />
+                    </svg>
+                  </span>
+                  <div>
+                    <small>THE DAY</small>
+                    <strong>{weekday}, {dateLabel}</strong>
+                  </div>
+                </div>
+
+                <div className="rk-row">
+                  <span className="rk-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
+                      <circle cx="12" cy="9.5" r="2.6" />
+                    </svg>
+                  </span>
+                  <div>
+                    <small>THE VENUE</small>
+                    <strong>Meenakshi Kalyana Mandabam</strong>
+                    <span>Musiri, Tamil Nadu</span>
+                  </div>
+                </div>
+
+                <div className="rk-note-row">
+                  <span className="rk-orn" aria-hidden="true">✧</span>
+                  <p>
+                    Ceremony timings and further details
+                    <br />
+                    will be shared with you soon.
+                  </p>
+                  <span className="rk-orn" aria-hidden="true">✧</span>
+                </div>
+
+                <div className="rk-actions">
+                  <button className="rk-btn rk-btn-solid" onClick={addToCalendar}>
+                    Add to calendar <span>↗</span>
+                  </button>
+
+                  <a
+                    className="rk-btn rk-btn-ghost"
+                    href="https://www.google.com/maps?q=10.9626076,78.4402451"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Directions <span>↗</span>
+                  </a>
+                </div>
+
+                <button className="rk-share" onClick={shareInvite}>
+                  {linkCopied ? 'Link copied ✓' : 'Share this invitation'}
+                  <span>♡</span>
+                </button>
               </div>
 
-              <p className="calendar-signature">
-                Counting every moment until we meet you.
-              </p>
+              <p className="rc-note">Counting every moment until we meet you.</p>
             </div>
 
-            <div className="storybook-calendar-card">
-
-              <div className="calendar-sky">
-                <div className="calendar-sun" />
-                <div className="calendar-cloud cloud-one" />
-                <div className="calendar-cloud cloud-two" />
-
-                <span className="calendar-bird bird-one">⌁</span>
-                <span className="calendar-bird bird-two">⌁</span>
-
-                <div className="calendar-month-heading">
-                  <span>OUR WEDDING MONTH</span>
-                  <h3>January <i>2027</i></h3>
-                  <p>A little month filled with a lot of love.</p>
-                </div>
-              </div>
-
-              <div className="calendar-paper">
-                <div className="calendar-weekdays">
-                  {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map(
-                    (day) => <span key={day}>{day}</span>
-                  )}
-                </div>
-
-                <div className="calendar-days">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <span className="calendar-empty" key={`empty-${i}`} />
-                  ))}
-
-                  {Array.from({ length: 31 }, (_, i) => {
-                    const day = i + 1;
-
-                    return (
-                      <div
-                        key={day}
-                        className={`calendar-day ${day === 28 ? 'wedding-day' : ''
-                          }`}
-                        aria-label={
-                          day === 28
-                            ? 'January 28, 2027 - Wedding day'
-                            : `January ${day}, 2027`
-                        }
-                      >
-                        {day}
-                        {day === 28 && (
-                          <span className="wedding-day-flower">✿</span>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="calendar-bottom-note">
-                  <span>✧</span>
-                  <p>THE DAY OUR FOREVER BEGINS</p>
-                  <span>✧</span>
-                </div>
-              </div>
-
-              <div className="calendar-card-footer">
-                <span>WITH LOVE,</span>
-                <strong>Swetha B <i>&</i> Chandru S</strong>
-              </div>
-            </div>
-          </div>
-
-          <div className="calendar-ground-decoration" aria-hidden="true">
-            <span>✿</span>
-            <span>❀</span>
-            <span>✿</span>
-            <span>❀</span>
           </div>
         </section>
 
