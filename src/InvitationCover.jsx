@@ -25,9 +25,9 @@ function InvitationCover({ onOpen }) {
           <p className="invite-families">Together with our beloved families</p>
 
           <h1 className="invite-names">
-            <span>Swetha B</span>
-            <em>&amp;</em>
             <span>Chandru S</span>
+            <em>&amp;</em>
+            <span>Swetha B</span>
           </h1>
 
           <p className="invite-text">We invite you to celebrate our wedding</p>

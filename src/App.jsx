@@ -1,4 +1,3 @@
-
 import React, { useEffect, useMemo, useState, useRef } from 'react';
 import InvitationCover from './InvitationCover';
 import Wishes from './components/Wishes.jsx';
@@ -9,10 +8,10 @@ const weddingDate = new Date(WEDDING_ISO);
 const TZ = 'Asia/Kolkata';
 
 const gallery = [
-  { src: '/images/G1.jpeg', alt: 'Swetha B and Chandru S together' },
+  { src: '/images/G1.jpeg', alt: 'Chandru S and Swetha B together' },
   { src: '/images/G4.jpeg', alt: 'A portrait of the couple' },
   { src: '/images/G3.jpeg', alt: 'The couple holding flowers' },
-  { src: '/images/G2.jpeg', alt: 'Swetha B and Chandru S standing together' },
+  { src: '/images/G2.jpeg', alt: 'Chandru S and Swetha B standing together' },
   { src: '/images/G5.jpeg', alt: 'A candid moment together' },
 ];
 
@@ -36,17 +35,6 @@ function App() {
   const [invitationOpened, setInvitationOpened] = useState(false);
   const [countdown, setCountdown] = useState(getCountdown);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [wishName, setWishName] = useState('');
-  const [wishText, setWishText] = useState('');
-
-  // const [wishes, setWishes] = useState(() => {
-  //   try {
-  //     return JSON.parse(localStorage.getItem('sc-wedding-wishes') || '[]');
-  //   } catch {
-  //     return [];
-  //   }
-  // });
-
   const [activePhoto, setActivePhoto] = useState(null);
 
   // OPEN INVITATION: show the main wedding website
@@ -62,14 +50,6 @@ function App() {
 
     return () => clearInterval(timer);
   }, []);
-
-  // useEffect(() => {
-  //   try {
-  //     localStorage.setItem('sc-wedding-wishes', JSON.stringify(wishes));
-  //   } catch {
-  //     // Storage blocked
-  //   }
-  // }, [wishes]);
 
   useEffect(() => {
     if (!activePhoto) return;
@@ -146,14 +126,14 @@ function App() {
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Swetha B and Chandru S//Wedding//EN',
+      'PRODID:-//Chandru S and Swetha B//Wedding//EN',
       'BEGIN:VEVENT',
-      'UID:Swetha B-Chandru S-wedding@invite',
+      'UID:chandru-swetha-wedding@invite',
       `DTSTAMP:${icsStamp(new Date())}`,
       `DTSTART:${icsStamp(weddingDate)}`,
       `DTEND:${icsStamp(end)}`,
-      'SUMMARY:Wedding of Swetha B and Chandru S',
-      'DESCRIPTION:With love\\, we invite you to celebrate the wedding of Swetha B and Chandru S.',
+      'SUMMARY:Wedding of Chandru S and Swetha B',
+      'DESCRIPTION:With love\\, we invite you to celebrate the wedding of Chandru S and Swetha B.',
       'LOCATION:Meenakshi Kalyana Mandabam(marriage Hall), Tamil Nadu, India',
       'END:VEVENT',
       'END:VCALENDAR',
@@ -165,7 +145,7 @@ function App() {
 
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'Swetha-B-and-Chandru S-Wedding.ics';
+    a.download = 'Chandru-S-and-Swetha-B-Wedding.ics';
 
     document.body.appendChild(a);
     a.click();
@@ -173,24 +153,6 @@ function App() {
 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-
-  // const submitWish = (e) => {
-  //   e.preventDefault();
-
-  //   if (!wishName.trim() || !wishText.trim()) return;
-
-  //   setWishes((previous) => [
-  //     {
-  //       name: wishName.trim(),
-  //       message: wishText.trim(),
-  //       id: Date.now(),
-  //     },
-  //     ...previous,
-  //   ].slice(0, 12));
-
-  //   setWishName('');
-  //   setWishText('');
-  // };
 
   const navTo = (id) => {
     document.getElementById(id)?.scrollIntoView({
@@ -211,8 +173,8 @@ function App() {
 
   const shareInvite = async () => {
     const data = {
-      title: 'Wedding of Swetha B and Chandru S',
-      text: `You're invited to the wedding of Swetha B and Chandru S on ${dateLabel}.`,
+      title: 'Wedding of Chandru S and Swetha B',
+      text: `You're invited to the wedding of Chandru S and Swetha B on ${dateLabel}.`,
       url: window.location.href,
     };
 
@@ -228,6 +190,7 @@ function App() {
       // share cancelled
     }
   };
+
   // IMPORTANT: Show invitation cover first.
   if (!invitationOpened) {
     return <InvitationCover onOpen={handleOpenInvitation} />;
@@ -251,7 +214,7 @@ function App() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
         >
-          S <i>&</i> C<span className="brand-dot">.</span>
+          C <i>&</i> S<span className="brand-dot">.</span>
         </button>
 
         <button
@@ -287,9 +250,9 @@ function App() {
             <p className="hero-kicker">Together with our families</p>
 
             <h1>
-              <span className="h1-line">Swetha B</span>
+              <span className="h1-line">Chandru S</span>
               <span className="h1-line h1-second">
-                <em>&</em> Chandru S
+                <em>&</em> Swetha B
               </span>
             </h1>
 
@@ -327,7 +290,7 @@ function App() {
           </div>
 
           <div className="hero-seal" aria-hidden="true">
-            S<span>♡</span>C
+            C<span>♡</span>S
           </div>
         </section>
 
@@ -353,18 +316,17 @@ function App() {
             </p>
 
             <div className="signature">
-              With love, <strong>Swetha B & Chandru S</strong>
+              With love, <strong>Chandru S & Swetha B</strong>
             </div>
           </div>
 
           <div className="intro-photo-wrap">
-            <img src="/images/1.jpg" alt="Swetha B and Chandru S" />
+            <img src="/images/1.jpg" alt="Chandru S and Swetha B" />
             <span className="photo-caption">A moment to remember</span>
             <span className="photo-flower">✿</span>
           </div>
         </section>
 
-        {/* STORYBOOK CALENDAR */}
         {/* WEDDING CALENDAR */}
         <section className="rc-section" id="wedding-calendar">
           <div className="rc-inner">
@@ -399,7 +361,7 @@ function App() {
                 {/* JANUARY 2027 (underneath) */}
                 <div className="rc-jan">
                   <div className="rc-photo">
-                    <img src="/images/G1.jpeg" alt="Swetha B and Chandru S" />
+                    <img src="/images/G1.jpeg" alt="Chandru S and Swetha B" />
                     <div className="rc-photo-shade" />
                   </div>
 
@@ -446,7 +408,7 @@ function App() {
 
                     <div className="rc-foot">
                       <span>With love</span>
-                      <strong>Swetha B <i>&</i> Chandru S</strong>
+                      <strong>Chandru S <i>&</i> Swetha B</strong>
                     </div>
                   </div>
 
@@ -506,7 +468,6 @@ function App() {
               </p>
             </div>
 
-            {/* RIGHT: stationery-style details */}
             {/* RIGHT: invitation card */}
             <div className="rc-copy">
               <p className="eyebrow">02 / A DATE TO REMEMBER</p>
@@ -745,7 +706,6 @@ function App() {
           </div>
         </section>
 
-
         {/* GALLERY */}
         <section className="gallery-section section-pad" id="gallery">
           <div className="center-heading">
@@ -769,58 +729,9 @@ function App() {
           </div>
         </section>
 
-        {/* WISHES */}
-        {/* <section className="wishes-section section-pad" id="wishes">
-          <div className="wishes-inner">
-            <p className="eyebrow">07 / LEAVE A LITTLE LOVE</p>
-            <h2>Your wishes make<br /><em>our day brighter.</em></h2>
-
-            <p className="body-copy">
-              Send us a blessing or a few words of love as we begin this new chapter.
-            </p>
-
-            <form className="wish-form" onSubmit={submitWish}>
-              <input
-                value={wishName}
-                onChange={(e) => setWishName(e.target.value)}
-                placeholder="Your name"
-                aria-label="Your name"
-                required
-              />
-
-              <textarea
-                value={wishText}
-                onChange={(e) => setWishText(e.target.value)}
-                placeholder="Write your wishes here..."
-                aria-label="Your wishes"
-                rows="3"
-                required
-              />
-
-              <button className="solid-button" type="submit">
-                Send your wishes <span>♡</span>
-              </button>
-            </form>
-
-            {wishes.length > 0 && (
-              <div className="wish-wall">
-                <p className="eyebrow">WISHES FROM OUR LOVED ONES</p>
-
-                <div className="wish-list">
-                  {wishes.map((w) => (
-                    <article className="wish-note" key={w.id}>
-                      <span>“</span>
-                      <p>{w.message}</p>
-                      <strong>— {w.name}</strong>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </section> */}
         {/* 07 / WISH LANTERNS */}
         <Wishes />
+
         {/* FINALE */}
         <section className="finale">
           <div className="finale-art" />
@@ -833,7 +744,7 @@ function App() {
             </h2>
 
             <div className="finale-monogram">
-              S <span>♡</span> C
+              C <span>♡</span> S
             </div>
 
             <p className="finale-date">{numeric}</p>
@@ -853,7 +764,7 @@ function App() {
         <span>MADE WITH LOVE</span>
 
         <div className="footer-mark">
-          S <i>&</i> C
+          C <i>&</i> S
         </div>
 
         <a
