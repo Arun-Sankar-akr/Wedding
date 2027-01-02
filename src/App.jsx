@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState, useRef } from 'react';
 import InvitationCover from './InvitationCover';
-import VisitCount from './components/Visitcount.jsx';
+import VisitCount from "./components/Visit.jsx";
 import Wishes from './components/Wishes.jsx';
 import './hero.css';
 
