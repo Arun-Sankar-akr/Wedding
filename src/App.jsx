@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState, useRef } from 'react';
 import InvitationCover from './InvitationCover';
+import VisitCount from './components/Visitcount.jsx';
 import Wishes from './components/Wishes.jsx';
 import './hero.css';
 
@@ -761,7 +762,7 @@ function App() {
       </main>
 
       <footer className="wedding-footer">
-        <span>MADE WITH LOVE</span>
+       <span>MADE WITH LOVE<VisitCount /></span>
 
         <div className="footer-mark">
           C <i>&</i> S

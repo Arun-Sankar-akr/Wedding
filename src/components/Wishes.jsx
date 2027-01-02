@@ -1,10 +1,4 @@
-import React, {
-    useCallback,
-    useEffect,
-    useMemo,
-    useRef,
-    useState
-} from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Reveal from "./Reveal.jsx";
 import { watchWishes, addWish, newWishId } from "../wishStore.js";
 import "../wishes.css";
@@ -21,7 +15,6 @@ const PRESETS = [
 // wishes saved before colour picking existed only have a "style" name
 const LEGACY = { gold: "#e0a52c", rose: "#c21f4c", amethyst: "#8a5bd6" };
 const HEX = /^#[0-9a-f]{6}$/i;
-
 const colorOf = (w) => (HEX.test(w.color) ? w.color : LEGACY[w.style] || PRESETS[0][0]);
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -37,9 +30,13 @@ const lanternVars = (hex) => ({
     "--glow": "rgba(" + rgb(hex).join(",") + ",.5)",
 });
 
-/* ---------- stable pseudo-random numbers from a wish id ---------- */
+/* ---------- flight settings ---------- */
+const FLIGHT = 32;      // seconds from bottom to top, same for all so gaps never close
+const LANE_WIDTH = 125; // px: minimum room for one column of lanterns
+const GAP = 170;        // px: minimum vertical room for one lantern and its name
+
+/* stable pseudo-random numbers from a wish id */
 const hash = (s) => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-const leftOf = (id) => 6 + (hash(id) % 84);
 
 const star = (ctx, x, y, r) => {
     ctx.beginPath();
@@ -60,9 +57,10 @@ export default function Wishes() {
     const [busy, setBusy] = useState(false);
     const [note, setNote] = useState("");
     const [toast, setToast] = useState("");
-    const [rise, setRise] = useState(-640); // how far a lantern flies: the full height of the sky
+    const [size, setSize] = useState({ w: 900, h: 520 });
     const mine = useRef(new Set()); // ids released from this device: they start at the bottom
     const last = useRef(0);
+    const seats = useRef({ key: "", map: new Map(), start: Date.now() });
 
     const sky = useRef(null);
     const cv = useRef(null);
@@ -76,6 +74,9 @@ export default function Wishes() {
             ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
             : false
     );
+
+    const lanes = Math.max(3, Math.floor(size.w / LANE_WIDTH));
+    const perLane = Math.max(2, Math.floor((size.h + 360) / GAP));
 
     useEffect(
         () => watchWishes(setWishes, () => setNote("Could not load wishes. Please try again later.")),
@@ -136,7 +137,7 @@ export default function Wishes() {
             dpr.current = Math.min(2, window.devicePixelRatio || 1);
             c.width = el.clientWidth * dpr.current;
             c.height = el.clientHeight * dpr.current;
-            setRise(-(el.clientHeight + 230));
+            setSize({ w: el.clientWidth, h: el.clientHeight });
         };
         fit();
         const ro = new ResizeObserver(fit);
@@ -161,28 +162,42 @@ export default function Wishes() {
         }]);
     }
 
-    /* ---------- lanterns ---------- */
-    const lanterns = useMemo(
-        () =>
-            wishes.slice(0, 28).map((w) => {
-                const h = hash(w.id);
-                const s = 0.62 + ((h >>> 7) % 40) / 100;       // depth: 0.62 (far) … 1.01 (near)
-                const dur = (24 + ((h >>> 3) % 14)) * (1.6 - 0.6 * s); // far lanterns drift slower
-                return {
-                    ...w,
-                    hex: colorOf(w),
-                    left: leftOf(w.id),
-                    s,
-                    blur: s < 0.78 ? (0.78 - s) * 8 : 0,
-                    dur,
-                    // own new lantern starts at the bottom; others are spread along the whole flight path
-                    delay: mine.current.has(w.id) ? 0 : -(((h >>> 5) % 100) / 100) * dur,
-                    sway: 4 + ((h >>> 9) % 4),
-                    swayDelay: -((h >>> 11) % 5),
-                };
-            }),
-        [wishes]
-    );
+    /* ---------- lanterns: one seat (column + timing) each ---------- */
+    const lanterns = useMemo(() => {
+        const seat = seats.current;
+        const key = lanes + "x" + perLane;
+        if (seat.key !== key) { seat.key = key; seat.map.clear(); seat.start = Date.now(); }
+
+        // only as many as fit without overlapping, newest first
+        const shown = wishes.slice(0, Math.min(28, lanes * perLane));
+        const ids = new Set(shown.map((w) => w.id));
+        for (const id of seat.map.keys()) if (!ids.has(id)) seat.map.delete(id);
+        const taken = new Set([...seat.map.values()].map((v) => v.n));
+
+        return shown.map((w) => {
+            const h = hash(w.id);
+            if (!seat.map.has(w.id)) {
+                let n = 0;
+                while (taken.has(n)) n++; // fills every column before starting a second row
+                taken.add(n);
+                const lane = n % lanes;
+                const phase = (Math.floor(n / lanes) + ((lane * 0.618) % 1)) / perLane;
+                const elapsed = (Date.now() - seat.start) / 1000;
+                const delay = mine.current.has(w.id) ? 0 : -((elapsed + phase * FLIGHT) % FLIGHT);
+                seat.map.set(w.id, { n, lane, delay });
+            }
+            const { lane, delay } = seat.map.get(w.id);
+            return {
+                ...w,
+                delay,
+                hex: colorOf(w),
+                left: ((lane + 0.5) / lanes) * 100,
+                s: 0.82 + (h % 14) / 100,
+                sway: 4 + ((h >>> 9) % 4),
+                swayDelay: -((h >>> 11) % 5),
+            };
+        });
+    }, [wishes, lanes, perLane]);
 
     function pick(e, l) {
         if (sel === l.id) return setSel(null);
@@ -210,7 +225,7 @@ export default function Wishes() {
             await addWish({ id, name, text, color: hex, style: "gold" });
             last.current = Date.now();
             const el = sky.current;
-            if (el) burst((el.clientWidth * leftOf(id)) / 100, el.clientHeight - 48, hex);
+            if (el) burst(el.clientWidth / (lanes * 2), el.clientHeight - 48, hex);
             setName(""); setText(""); setNote("");
             setToast("Your blessing has been cast into the sky ✨");
             setTimeout(() => setToast(""), 4200);
@@ -228,21 +243,16 @@ export default function Wishes() {
         <section id="wishes" className="wish-sec">
             <Reveal>
                 <div className="wish-heading">
-                    <span className="wish-heading__ornament">✦ ───── ✦</span>
-                    <p className="lbl">BLESSINGS FROM THE HEART</p>
-                    <h2>
-                        Wish <span>Lanterns</span>
-                    </h2>
+                    <h2>Wish <span>Lanterns</span></h2>
                     <p className="sub">
                         Release a blessing for the couple.
                         <br />
                         Let your heartfelt wishes float into the sky.
                     </p>
-                    <span className="wish-heading__bottom">With love & blessings</span>
                 </div>
             </Reveal>
             <div className="wish-grid">
-                <div className="sky" ref={sky} style={{ "--rise": rise + "px" }} onPointerMove={trail} role="group" aria-label="Floating wish lanterns">
+                <div className="sky" ref={sky} style={{ "--rise": -(size.h + 230) + "px" }} onPointerMove={trail} role="group" aria-label="Floating wish lanterns">
                     <i className="cloud c-a" />
                     <i className="cloud c-b" />
                     <p className="sky-hint">✦ Tap a lantern to read a blessing</p>
@@ -254,11 +264,9 @@ export default function Wishes() {
                             className={"lw " + (l.id === sel ? "sel" : "")}
                             style={{
                                 left: l.left + "%",
-                                zIndex: Math.round(l.s * 10),
-                                animationDuration: l.dur + "s",
+                                animationDuration: FLIGHT + "s",
                                 animationDelay: l.delay + "s",
                                 "--s": l.s,
-                                "--b": l.blur + "px",
                                 "--sw": l.sway + "s",
                                 "--swd": l.swayDelay + "s",
                                 ...lanternVars(l.hex),
@@ -277,13 +285,7 @@ export default function Wishes() {
 
                     {picked && (
                         <div className="read-wrap" onClick={() => setSel(null)}>
-                            <div
-                                className="read"
-                                role="dialog"
-                                aria-label={`Blessing from ${picked.name}`}
-                                style={lanternVars(picked.hex)}
-                                onClick={(e) => e.stopPropagation()}
-                            >
+                            <div className="read" role="dialog" aria-label={`Blessing from ${picked.name}`} style={lanternVars(picked.hex)} onClick={(e) => e.stopPropagation()}>
                                 <button className="x" aria-label="Close" onClick={() => setSel(null)}>×</button>
                                 <span className="heart" aria-hidden="true">♥</span>
                                 <p className="q">“{picked.text}”</p>
