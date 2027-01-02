@@ -1,0 +1,50 @@
+/* Scroll performance overrides. Import this AFTER styles.css */
+
+.page-loader {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #e9d9ed;
+  color: #4a2458;
+}
+
+.page-loader-mark {
+  font: italic 40px Georgia, serif;
+  animation: loaderPulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes loaderPulse { to { opacity: .35; } }
+
+/* Blur effects are repainted while scrolling */
+.site-shell .round-link,
+.site-shell .count-box {
+  backdrop-filter: none;
+}
+
+.site-shell .hero .hero-image {
+  animation: none;
+}
+
+.site-shell .cloud {
+  filter: none;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .75), transparent);
+}
+
+.site-shell .lw-in {
+  filter: none;
+}
+
+/* Nothing animates where the guest isn't looking */
+.offscreen *,
+.offscreen *::before,
+.offscreen *::after {
+  animation-play-state: paused !important;
+}
+
+/* CSS smooth scrolling fights with Lenis */
+html.lenis {
+  scroll-behavior: auto;
+}

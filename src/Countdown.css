@@ -1,0 +1,86 @@
+.cd {
+  padding: 72px 20px 88px;
+  background: linear-gradient(180deg, #f4ebea, #ddccd7);
+  color: #432c4e;
+  font-family: 'Outfit', sans-serif;
+  text-align: center;
+}
+
+.cd-photo {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  height: clamp(340px, 46vw, 560px);
+  margin: auto;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 20px;
+}
+
+/* Ticket overlaps only the lower edge of the photo, well below the faces */
+.cd-ticket {
+  position: relative;
+  max-width: 820px;
+  margin: -70px auto 0;
+  padding: 32px 36px;
+  background: #fbf7f3;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(67, 44, 78, .2);
+}
+.cd h2 { margin: 0 0 24px; font: italic 400 clamp(28px, 3.4vw, 40px)/1.2 'Playfair Display', serif; }
+
+.cd-time { display: grid; grid-template-columns: repeat(4, 1fr); }
+.cd-time > div + div { border-left: 1px solid #d9c59b; }
+.cd-time strong { display: block; font: 400 clamp(36px, 6vw, 68px)/1 'Playfair Display', serif; font-variant-numeric: tabular-nums; }
+.cd-time span { display: block; margin-top: 8px; font-size: 13px; color: #9566a3; }
+
+/* Gold divider with a centre diamond */
+.cd-foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 32px;
+  padding-top: 30px;
+}
+.cd-foot::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b8934f 30%, #b8934f 70%, transparent);
+}
+.cd-foot::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: #b8934f;
+  box-shadow: 0 0 0 6px #fbf7f3, 0 0 0 7px #b8934f;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.cd-foot p { margin: 0; font: 400 20px 'Playfair Display', serif; }
+.cd button {
+  min-height: 48px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 30px;
+  background: #432c4e;
+  color: #fff;
+  font: 500 14px 'Outfit', sans-serif;
+}
+.cd button:focus-visible { outline: 3px solid #b8934f; outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .cd { padding: 48px 12px 64px; }
+  .cd-photo { height: 380px; }
+  .cd-ticket { margin: -40px 6px 0; padding: 26px 18px; }
+  .cd-foot { justify-content: center; }
+  .cd button { width: 100%; }
+}

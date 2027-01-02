@@ -1,0 +1,227 @@
+/* Looks only. Sway, page turn and pen circle come from the .rc- rules in hero.css */
+.wc {
+  --plum: #432c4e;
+  --orchid: #9566a3;
+  --gold: #b8934f;
+  --ivory: #fbf7f3;
+  --rose: #b0294c;
+  overflow: hidden;
+  padding: 96px 20px;
+  background: linear-gradient(160deg, #f4ebea, #ddccd7);
+  color: var(--plum);
+  font-family: 'Outfit', sans-serif;
+}
+
+.wc-head {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.wc-head h2 {
+  margin: 0 0 16px;
+  font: 400 clamp(34px, 4.6vw, 56px)/1.15 'Playfair Display', serif;
+  text-wrap: balance;
+}
+
+.wc-head em {
+  color: var(--orchid);
+}
+
+.wc-head p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #76687b;
+}
+
+.wc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 420px);
+  justify-content: center;
+  align-items: center;
+  gap: 72px;
+}
+
+.wc .rc-hang {
+  max-width: 420px;
+}
+
+/* calendar page */
+.wc .rc-calendar,
+.wc .rc-jan,
+.wc .rc-face {
+  border-radius: 14px;
+}
+
+.wc .rc-jan,
+.wc .rc-front {
+  background: var(--ivory);
+}
+
+.wc-pic {
+  height: 320px;
+  padding: 30px 22px 0;
+  flex: none;
+}
+
+.wc-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 999px 999px 8px 8px;
+  border: 1px solid var(--gold);
+  padding: 6px;
+}
+
+.wc-month {
+  margin: 14px 0 10px;
+  text-align: center;
+  font: 400 36px/1 'Playfair Display', serif;
+}
+
+.wc-month span {
+  font-style: italic;
+  font-size: 24px;
+  color: var(--gold);
+}
+
+.wc-sheet {
+  padding: 0 20px 18px;
+}
+
+.wc .rc-weekdays {
+  border-color: #e8d9c0;
+}
+
+.wc .rc-day {
+  height: 36px;
+  color: var(--plum);
+}
+
+.wc .rc-days> :nth-child(7n + 1) {
+  color: var(--rose);
+}
+
+.wc-sign {
+  margin: 10px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--gold);
+  text-align: center;
+  font: italic 17px 'Playfair Display', serif;
+}
+
+.wc-sign i {
+  color: var(--rose);
+}
+
+/* details */
+.wc-details {
+  text-align: center;
+}
+
+.wc-details dl {
+  margin: 0;
+}
+
+.wc-details dl>div {
+  padding: 22px 0;
+  border-bottom: 1px solid #c9ad76;
+}
+
+.wc-details dl>div:first-child {
+  border-top: 1px solid #c9ad76;
+}
+
+.wc-details dt {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.wc-details dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: #76687b;
+}
+
+.wc-details dd strong {
+  font: 400 26px/1.25 'Playfair Display', serif;
+  color: var(--plum);
+}
+
+.wc-note {
+  margin: 22px 0;
+  font: italic 15px/1.6 'Playfair Display', serif;
+  color: #76687b;
+}
+
+.wc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.wc-actions>* {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: none;
+  color: var(--plum);
+  font: 500 14px 'Outfit', sans-serif;
+  text-decoration: none;
+}
+
+.wc-actions .solid {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: #fff;
+}
+
+.wc-actions .wide {
+  grid-column: 1 / -1;
+}
+
+.wc-actions :focus-visible {
+  outline: 3px solid var(--orchid);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .wc {
+    padding: 64px 16px;
+  }
+
+  .wc-body {
+    grid-template-columns: minmax(0, 420px);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wc-pic {
+    height: 270px;
+    padding-inline: 16px;
+  }
+
+  .wc-sheet {
+    padding-inline: 10px;
+  }
+
+  .wc .rc-day {
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .wc .rc-weekdays span {
+    letter-spacing: .05em;
+  }
+}
